@@ -1,5 +1,45 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "model": "openai/gpt-6.2-sol",
+  "agents": {
+    "build": {
+      "model": "openai/gpt-6.2-sol"
+    }
+  },
+  "providers": {
+    "anthropic": {
+      "models": {
+        "claude-opus-5-5": {
+          "capabilities": {
+            "reasoning": {
+              "supported": true
+            }
+          }
+        },
+        "claude-opus-5-5-fast": {
+          "capabilities": {
+            "reasoning": {
+              "supported": true
+            }
+          }
+        },
+        "claude-opus-5": {
+          "capabilities": {
+            "reasoning": {
+              "supported": false
+            }
+          }
+        },
+        "claude-sonnet-5": {
+          "capabilities": {
+            "reasoning": {
+              "supported": false
+            }
+          }
+        }
+      }
+    }
+  },
   "lsp": {
     "helm-ls": {
       "command": [
@@ -32,73 +72,79 @@
       }
     }
   },
-  "server": {
-    "port": 4096
-  },
-  "model": "openai/gpt-6.2-sol",
-  "agent": {
-    "build": {
-      "model": "openai/gpt-6.2-sol"
-    }
-  },
-  "provider": {
-    "anthropic": {
-      "models": {
-        "claude-opus-5-5": {
-          "reasoning": true
-        },
-        "claude-opus-5-5-fast": {
-          "reasoning": true
-        },
-        "claude-opus-5": {
-          "reasoning": false
-        },
-        "claude-sonnet-5": {
-          "reasoning": false
-        }
-      }
-    }
-  },
   "mcp": {
-    "hexdocs-mcp": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "hexdocs-mcp@0.5.0"
-      ],
-      "enabled": true
-    },
-    "linear": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "mcp-remote",
-        "https://mcp.linear.app/mcp"
-      ],
-      "enabled": true
-    },
-    "sentry": {
-      "type": "remote",
-      "url": "https://mcp.sentry.dev/mcp",
-      "oauth": {}
-    },
-    "datadog": {
-      "type": "remote",
-      "url": "https://mcp.datadoghq.com/v1/mcp"
-    },
-    "slack": {
-      "type": "remote",
-      "url": "https://mcp.slack.com/mcp",
-      "enabled": true,
-      "oauth": {
-        "clientId": "1601185624273.8899143856786",
-        "redirectUri": "http://localhost:3118/callback"
+    "servers": {
+      "hexdocs-mcp": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "hexdocs-mcp@0.5.0"
+        ]
+      },
+      "linear": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "mcp-remote",
+          "https://mcp.linear.app/mcp"
+        ]
+      },
+      "sentry": {
+        "type": "remote",
+        "url": "https://mcp.sentry.dev/mcp"
+      },
+      "datadog": {
+        "type": "remote",
+        "url": "https://mcp.datadoghq.com/v1/mcp"
+      },
+      "slack": {
+        "type": "remote",
+        "url": "https://mcp.slack.com/mcp",
+        "oauth": {
+          "client_id": "1601185624273.8899143856786",
+          "redirect_uri": "http://localhost:3118/callback"
+        }
+      },
+      "mongodb": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "mongodb-mcp-server@latest",
+          "--readOnly"
+        ],
+        "environment": {
+          "MDB_MCP_CONNECTION_STRING": "{env:MDB_MCP_CONNECTION_STRING}"
+        }
+      },
+      "agent-repl-mcp": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "agent-repl-mcp"
+        ]
+      },
+      "notion": {
+        "type": "remote",
+        "url": "https://mcp.notion.com/mcp"
+      },
+      "obsidian": {
+        "type": "remote",
+        "url": "http://localhost:27123/mcp",
+        "oauth": false
+      },
+      "agent-checks-mcp": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "agent-checks-mcp"
+        ]
       }
     }
   },
-  "plugin": [
-    "@dietrichgebert/ponytail",
+  "plugins": [
+    "@dietrichgebert/ponytail"
   ]
 }
