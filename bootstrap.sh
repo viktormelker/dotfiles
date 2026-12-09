@@ -4,7 +4,7 @@ cd "$(dirname "${BASH_SOURCE}")";
 
 git pull origin master;
 
-stow --target ~/ base fzf git python scripts tmux nvim vscode zsh pgcli autorandr warp i3 ssh yubico starship ghostty opencode
+stow --target ~/ base fzf git python scripts tmux nvim vscode zsh pgcli autorandr warp i3 ssh yubico starship ghostty opencode agents
 ln -s ~/dev/dotfiles/git/.gitignore ~/.gitignore
 
 # Add Cursor settings, same as VSCode
